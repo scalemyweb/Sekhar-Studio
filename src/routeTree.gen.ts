@@ -8,270 +8,270 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as ClientsRouteImport } from './routes/clients'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as GalleryRouteImport } from './routes/gallery'
-import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
-import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
-import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
-import { Route as ServicesIndexRouteImport } from './routes/services.index'
-import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as rootRouteImport } from "./routes/__root";
+import { Route as IndexRouteImport } from "./routes/index";
+import { Route as AboutRouteImport } from "./routes/about";
+import { Route as BlogRouteImport } from "./routes/blog";
+import { Route as ClientsRouteImport } from "./routes/clients";
+import { Route as ContactRouteImport } from "./routes/contact";
+import { Route as GalleryRouteImport } from "./routes/gallery";
+import { Route as PrivacyPolicyRouteImport } from "./routes/privacy-policy";
+import { Route as SitemapDotxmlRouteImport } from "./routes/sitemap[.]xml";
+import { Route as ProjectsIndexRouteImport } from "./routes/projects.index";
+import { Route as ProjectsSlugRouteImport } from "./routes/projects.$slug";
+import { Route as ServicesIndexRouteImport } from "./routes/services.index";
+import { Route as ServicesSlugRouteImport } from "./routes/services.$slug";
 
 const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const AboutRoute = AboutRouteImport.update({
-  id: '/about',
-  path: '/about',
+  id: "/about",
+  path: "/about",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
+  id: "/blog",
+  path: "/blog",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ClientsRoute = ClientsRouteImport.update({
-  id: '/clients',
-  path: '/clients',
+  id: "/clients",
+  path: "/clients",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
+  id: "/contact",
+  path: "/contact",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const GalleryRoute = GalleryRouteImport.update({
-  id: '/gallery',
-  path: '/gallery',
+  id: "/gallery",
+  path: "/gallery",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
-  id: '/privacy-policy',
-  path: '/privacy-policy',
+  id: "/privacy-policy",
+  path: "/privacy-policy",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+  id: "/sitemap.xml",
+  path: "/sitemap.xml",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
+  id: "/projects/",
+  path: "/projects/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
-  id: '/projects/$slug',
-  path: '/projects/$slug',
+  id: "/projects/$slug",
+  path: "/projects/$slug",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ServicesIndexRoute = ServicesIndexRouteImport.update({
-  id: '/services/',
-  path: '/services/',
+  id: "/services/",
+  path: "/services/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ServicesSlugRoute = ServicesSlugRouteImport.update({
-  id: '/services/$slug',
-  path: '/services/$slug',
+  id: "/services/$slug",
+  path: "/services/$slug",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
-  '/clients': typeof ClientsRoute
-  '/contact': typeof ContactRoute
-  '/gallery': typeof GalleryRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
-  '/projects/': typeof ProjectsIndexRoute
-  '/services/': typeof ServicesIndexRoute
+  "/": typeof IndexRoute;
+  "/about": typeof AboutRoute;
+  "/blog": typeof BlogRoute;
+  "/clients": typeof ClientsRoute;
+  "/contact": typeof ContactRoute;
+  "/gallery": typeof GalleryRoute;
+  "/privacy-policy": typeof PrivacyPolicyRoute;
+  "/sitemap.xml": typeof SitemapDotxmlRoute;
+  "/projects/$slug": typeof ProjectsSlugRoute;
+  "/services/$slug": typeof ServicesSlugRoute;
+  "/projects/": typeof ProjectsIndexRoute;
+  "/services/": typeof ServicesIndexRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
-  '/clients': typeof ClientsRoute
-  '/contact': typeof ContactRoute
-  '/gallery': typeof GalleryRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
-  '/projects': typeof ProjectsIndexRoute
-  '/services': typeof ServicesIndexRoute
+  "/": typeof IndexRoute;
+  "/about": typeof AboutRoute;
+  "/blog": typeof BlogRoute;
+  "/clients": typeof ClientsRoute;
+  "/contact": typeof ContactRoute;
+  "/gallery": typeof GalleryRoute;
+  "/privacy-policy": typeof PrivacyPolicyRoute;
+  "/sitemap.xml": typeof SitemapDotxmlRoute;
+  "/projects/$slug": typeof ProjectsSlugRoute;
+  "/services/$slug": typeof ServicesSlugRoute;
+  "/projects": typeof ProjectsIndexRoute;
+  "/services": typeof ServicesIndexRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
-  '/clients': typeof ClientsRoute
-  '/contact': typeof ContactRoute
-  '/gallery': typeof GalleryRoute
-  '/privacy-policy': typeof PrivacyPolicyRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
-  '/projects/': typeof ProjectsIndexRoute
-  '/services/': typeof ServicesIndexRoute
+  __root__: typeof rootRouteImport;
+  "/": typeof IndexRoute;
+  "/about": typeof AboutRoute;
+  "/blog": typeof BlogRoute;
+  "/clients": typeof ClientsRoute;
+  "/contact": typeof ContactRoute;
+  "/gallery": typeof GalleryRoute;
+  "/privacy-policy": typeof PrivacyPolicyRoute;
+  "/sitemap.xml": typeof SitemapDotxmlRoute;
+  "/projects/$slug": typeof ProjectsSlugRoute;
+  "/services/$slug": typeof ServicesSlugRoute;
+  "/projects/": typeof ProjectsIndexRoute;
+  "/services/": typeof ServicesIndexRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
-    | '/'
-    | '/about'
-    | '/blog'
-    | '/clients'
-    | '/contact'
-    | '/gallery'
-    | '/privacy-policy'
-    | '/sitemap.xml'
-    | '/projects/$slug'
-    | '/services/$slug'
-    | '/projects/'
-    | '/services/'
-  fileRoutesByTo: FileRoutesByTo
+    | "/"
+    | "/about"
+    | "/blog"
+    | "/clients"
+    | "/contact"
+    | "/gallery"
+    | "/privacy-policy"
+    | "/sitemap.xml"
+    | "/projects/$slug"
+    | "/services/$slug"
+    | "/projects/"
+    | "/services/";
+  fileRoutesByTo: FileRoutesByTo;
   to:
-    | '/'
-    | '/about'
-    | '/blog'
-    | '/clients'
-    | '/contact'
-    | '/gallery'
-    | '/privacy-policy'
-    | '/sitemap.xml'
-    | '/projects/$slug'
-    | '/services/$slug'
-    | '/projects'
-    | '/services'
+    | "/"
+    | "/about"
+    | "/blog"
+    | "/clients"
+    | "/contact"
+    | "/gallery"
+    | "/privacy-policy"
+    | "/sitemap.xml"
+    | "/projects/$slug"
+    | "/services/$slug"
+    | "/projects"
+    | "/services";
   id:
-    | '__root__'
-    | '/'
-    | '/about'
-    | '/blog'
-    | '/clients'
-    | '/contact'
-    | '/gallery'
-    | '/privacy-policy'
-    | '/sitemap.xml'
-    | '/projects/$slug'
-    | '/services/$slug'
-    | '/projects/'
-    | '/services/'
-  fileRoutesById: FileRoutesById
+    | "__root__"
+    | "/"
+    | "/about"
+    | "/blog"
+    | "/clients"
+    | "/contact"
+    | "/gallery"
+    | "/privacy-policy"
+    | "/sitemap.xml"
+    | "/projects/$slug"
+    | "/services/$slug"
+    | "/projects/"
+    | "/services/";
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  BlogRoute: typeof BlogRoute
-  ClientsRoute: typeof ClientsRoute
-  ContactRoute: typeof ContactRoute
-  GalleryRoute: typeof GalleryRoute
-  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
-  ProjectsSlugRoute: typeof ProjectsSlugRoute
-  ServicesSlugRoute: typeof ServicesSlugRoute
-  ProjectsIndexRoute: typeof ProjectsIndexRoute
-  ServicesIndexRoute: typeof ServicesIndexRoute
+  IndexRoute: typeof IndexRoute;
+  AboutRoute: typeof AboutRoute;
+  BlogRoute: typeof BlogRoute;
+  ClientsRoute: typeof ClientsRoute;
+  ContactRoute: typeof ContactRoute;
+  GalleryRoute: typeof GalleryRoute;
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute;
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute;
+  ProjectsSlugRoute: typeof ProjectsSlugRoute;
+  ServicesSlugRoute: typeof ServicesSlugRoute;
+  ProjectsIndexRoute: typeof ProjectsIndexRoute;
+  ServicesIndexRoute: typeof ServicesIndexRoute;
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/about': {
-      id: '/about'
-      path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/clients': {
-      id: '/clients'
-      path: '/clients'
-      fullPath: '/clients'
-      preLoaderRoute: typeof ClientsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contact': {
-      id: '/contact'
-      path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/gallery': {
-      id: '/gallery'
-      path: '/gallery'
-      fullPath: '/gallery'
-      preLoaderRoute: typeof GalleryRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/privacy-policy': {
-      id: '/privacy-policy'
-      path: '/privacy-policy'
-      fullPath: '/privacy-policy'
-      preLoaderRoute: typeof PrivacyPolicyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/': {
-      id: '/projects/'
-      path: '/projects'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof ProjectsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/projects/$slug': {
-      id: '/projects/$slug'
-      path: '/projects/$slug'
-      fullPath: '/projects/$slug'
-      preLoaderRoute: typeof ProjectsSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services/': {
-      id: '/services/'
-      path: '/services'
-      fullPath: '/services/'
-      preLoaderRoute: typeof ServicesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/services/$slug': {
-      id: '/services/$slug'
-      path: '/services/$slug'
-      fullPath: '/services/$slug'
-      preLoaderRoute: typeof ServicesSlugRouteImport
-      parentRoute: typeof rootRouteImport
-    }
+    "/": {
+      id: "/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/about": {
+      id: "/about";
+      path: "/about";
+      fullPath: "/about";
+      preLoaderRoute: typeof AboutRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/blog": {
+      id: "/blog";
+      path: "/blog";
+      fullPath: "/blog";
+      preLoaderRoute: typeof BlogRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/clients": {
+      id: "/clients";
+      path: "/clients";
+      fullPath: "/clients";
+      preLoaderRoute: typeof ClientsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/contact": {
+      id: "/contact";
+      path: "/contact";
+      fullPath: "/contact";
+      preLoaderRoute: typeof ContactRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/gallery": {
+      id: "/gallery";
+      path: "/gallery";
+      fullPath: "/gallery";
+      preLoaderRoute: typeof GalleryRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/privacy-policy": {
+      id: "/privacy-policy";
+      path: "/privacy-policy";
+      fullPath: "/privacy-policy";
+      preLoaderRoute: typeof PrivacyPolicyRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/sitemap.xml": {
+      id: "/sitemap.xml";
+      path: "/sitemap.xml";
+      fullPath: "/sitemap.xml";
+      preLoaderRoute: typeof SitemapDotxmlRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/projects/": {
+      id: "/projects/";
+      path: "/projects";
+      fullPath: "/projects/";
+      preLoaderRoute: typeof ProjectsIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/projects/$slug": {
+      id: "/projects/$slug";
+      path: "/projects/$slug";
+      fullPath: "/projects/$slug";
+      preLoaderRoute: typeof ProjectsSlugRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/services/": {
+      id: "/services/";
+      path: "/services";
+      fullPath: "/services/";
+      preLoaderRoute: typeof ServicesIndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/services/$slug": {
+      id: "/services/$slug";
+      path: "/services/$slug";
+      fullPath: "/services/$slug";
+      preLoaderRoute: typeof ServicesSlugRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
   }
 }
 
@@ -288,16 +288,16 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesSlugRoute: ServicesSlugRoute,
   ProjectsIndexRoute: ProjectsIndexRoute,
   ServicesIndexRoute: ServicesIndexRoute,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
 
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
+import type { getRouter } from "./router.tsx";
+import type { createStart } from "@tanstack/react-start";
+declare module "@tanstack/react-start" {
   interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
+    ssr: true;
+    router: Awaited<ReturnType<typeof getRouter>>;
   }
 }

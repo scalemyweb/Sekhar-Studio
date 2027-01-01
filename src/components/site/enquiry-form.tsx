@@ -2,12 +2,14 @@ import type { FormEvent, ReactNode } from "react";
 import { useId, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, CircleAlert, CircleCheck, LoaderCircle } from "lucide-react";
+import { CircleAlert, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { whatsappUrl } from "@/content/site";
 import { trackEvent } from "@/lib/analytics";
 import {
   budgetRanges,
   enquirySchema,
+  type EnquiryData,
   newsletterConsentText,
   projectTypes,
   startTimelines,
@@ -43,6 +45,26 @@ const fieldLabels: Record<FieldName, string> = {
   newsletterOptIn: "Newsletter",
 };
 
+/** The text the studio receives on WhatsApp */
+function enquiryMessage(data: EnquiryData) {
+  const lines: [string, string | undefined][] = [
+    ["Name", data.fullName],
+    ["Phone", data.phone],
+    ["Email", data.email],
+    ["Project type", data.projectType],
+    ["Location", data.location],
+    ["Budget", data.budget],
+    ["Expected start", data.startTimeline],
+    ["Enquiring about", data.serviceContext],
+    ["Newsletter", data.newsletterOptIn ? "Yes, please add me" : undefined],
+    ["Project details", data.description],
+  ];
+  return [
+    "*New enquiry from the website*",
+    ...lines.filter(([, value]) => value).map(([label, value]) => `*${label}:* ${value}`),
+  ].join("\n");
+}
+
 const inputClass =
   "w-full rounded-md border border-input bg-card px-3 py-2.5 text-sm text-foreground outline-none transition-shadow placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring aria-[invalid=true]:border-destructive";
 
@@ -73,8 +95,7 @@ export function EnquiryForm({
     newsletterOptIn: false,
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [formError, setFormError] = useState<string | null>(null);
-  const [status, setStatus] = useState<"idle" | "submitting" | "done">("idle");
+  const [sentUrl, setSentUrl] = useState<string | null>(null);
   const started = useRef(false);
   const honeypot = useRef<HTMLInputElement>(null);
   const errorSummary = useRef<HTMLDivElement>(null);
@@ -96,10 +117,8 @@ export function EnquiryForm({
       }));
     }
   };
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (status === "submitting") return;
-    setFormError(null);
     const parsed = enquirySchema.safeParse({
       ...values,
       privacyAcknowledged: values.privacyAcknowledged || undefined,
@@ -121,38 +140,40 @@ export function EnquiryForm({
       return;
     }
     setErrors({});
-    setStatus("submitting");
-    try {
-      await submit({
-        data: parsed.data,
-      });
-      setStatus("done");
-      trackEvent("contact_form_submit", {
-        source,
-        project_type: parsed.data.projectType,
-      });
-    } catch {
-      setStatus("idle");
-      setFormError(
-        "We couldn't send your enquiry just now. Please try again, or message us on WhatsApp.",
-      );
-    }
+    const url = whatsappUrl(enquiryMessage(parsed.data));
+    // Opened straight from the tap, otherwise phones block it as a pop-up
+    const chat = window.open(url, "_blank");
+    if (chat) chat.opener = null;
+    setSentUrl(url);
+    trackEvent("contact_form_submit", {
+      source,
+      project_type: parsed.data.projectType,
+    });
+    // Also emails a copy if email has been set up in Vercel (see README)
+    submit({ data: parsed.data }).catch(() => undefined);
   }
-  if (status === "done")
+  if (sentUrl)
     return (
       <div
         role="status"
         className="rounded-lg border border-border bg-card p-8 text-center shadow-card"
       >
-        <CircleCheck className="mx-auto size-12 text-primary" aria-hidden />
-        <h3 className="text-headline-sm mt-4">Thank you — your enquiry has been received</h3>
+        <MessageCircle className="mx-auto size-12 text-primary" aria-hidden />
+        <h3 className="text-headline-sm mt-4">One last step: press Send in WhatsApp</h3>
         <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
-          Our team will review your project details and get back to you shortly using the contact
-          details you shared.
+          Your details are filled in and ready. We receive them once you press Send in the WhatsApp
+          chat.
         </p>
-        <Button asChild variant="frame" className="mt-6">
-          <Link to="/projects">Browse our projects while you wait</Link>
-        </Button>
+        <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <Button asChild>
+            <a href={sentUrl} target="_blank" rel="noopener noreferrer">
+              Open WhatsApp
+            </a>
+          </Button>
+          <Button variant="frame" onClick={() => setSentUrl(null)}>
+            Edit my details
+          </Button>
+        </div>
       </div>
     );
   const errorKeys = (Object.keys(errors) as FieldName[]).filter((name) => errors[name]);
@@ -323,7 +344,7 @@ export function EnquiryForm({
               required
             />
             <label htmlFor={fieldId("privacyAcknowledged")} className="text-sm text-foreground">
-              I agree that
+              I agree that{" "}
               <span className="font-semibold">{"Sekhar Design Studio & Om Sai Associates"}</span>
               {" may use these details to respond to my enquiry, as described in the"}{" "}
               <Link to="/privacy-policy" className="text-gold underline underline-offset-2">
@@ -365,25 +386,15 @@ export function EnquiryForm({
         aria-hidden
         className="hidden"
       />
-      {formError && (
-        <p
-          role="alert"
-          className="flex items-start gap-2 rounded-md border border-destructive/40 bg-card p-3 text-sm text-destructive"
-        >
-          <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
-          {formError}
+      <div className="space-y-2">
+        <Button type="submit" size="lg" className="w-full sm:w-auto">
+          <MessageCircle aria-hidden />
+          Send enquiry on WhatsApp
+        </Button>
+        <p className="text-xs text-muted-foreground">
+          WhatsApp opens with your details filled in. Just press Send.
         </p>
-      )}
-      <Button
-        type="submit"
-        size="lg"
-        className="w-full sm:w-auto"
-        disabled={status === "submitting"}
-      >
-        {status === "submitting" ? <LoaderCircle className="animate-spin" aria-hidden /> : null}
-        {status === "submitting" ? "Sending…" : "Send enquiry"}
-        {status !== "submitting" && <ArrowRight aria-hidden />}
-      </Button>
+      </div>
     </form>
   );
 }

@@ -60,9 +60,9 @@ function ContactPage() {
       ? projectTypeByService[projectService]
       : undefined;
   const serviceContext = selectedService
-    ? `service:${selectedService.slug}`
+    ? selectedService.title
     : selectedProject
-      ? `project:${selectedProject.slug}`
+      ? `A project like ${selectedProject.title}`
       : undefined;
   return (
     <>

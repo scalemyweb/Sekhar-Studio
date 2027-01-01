@@ -30,7 +30,7 @@ const sections = [
   {
     title: "What we collect",
     body: [
-      "Enquiry form: your name, email address and/or phone number, project type, and any optional details you choose to share (location, budget, timeline and project description).",
+      "Enquiry form: your name, email address and/or phone number, project type, and any optional details you choose to share (location, budget, timeline and project description). You send these details to us through WhatsApp.",
       "Newsletter: your email address and your consent to receive our emails.",
       "We do not ask for sensitive personal information.",
     ],

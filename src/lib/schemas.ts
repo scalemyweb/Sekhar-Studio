@@ -70,7 +70,7 @@ export const enquirySchema = z
       .string()
       .trim()
       .min(10, "Please describe your project in at least 10 characters.")
-      .max(3e3, "Please keep the description under 3000 characters."),
+      .max(1500, "Please keep the description under 1500 characters."),
     privacyAcknowledged: z.literal(true, {
       error: "Please confirm you have read the privacy notice.",
     }),
@@ -83,6 +83,8 @@ export const enquirySchema = z
     message: "Please provide an email address or phone number so we can reply.",
     path: ["email"],
   });
+
+export type EnquiryData = z.infer<typeof enquirySchema>;
 
 export const newsletterSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address.").max(255),

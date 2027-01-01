@@ -7,13 +7,15 @@ Built with TanStack Start (React) and Tailwind CSS.
 
 1. Create a new repository on GitHub and upload everything in this folder (the files themselves, not the zip).
 2. On vercel.com choose **Add New > Project**, pick the repository, and press **Deploy**. Leave all settings as they are.
-3. Turn on the forms: see below.
+3. Turn on the newsletter form: see below.
 
 Every later change pushed to GitHub goes live automatically.
 
-## Turn on the forms
+## Turn on the newsletter form
 
-The enquiry and newsletter forms are emailed to you through [Resend](https://resend.com).
+The enquiry form needs no setup: it opens WhatsApp with the customer's details filled in, addressed to the number in `src/content/site.ts`.
+
+The newsletter form is emailed to you through [Resend](https://resend.com). With this set up you also get an email copy of every enquiry, even if the customer doesn't press Send in WhatsApp.
 In Vercel, open **Settings > Environment Variables**, add these, then redeploy:
 
 | Name               | Value                                                                                                                             |
@@ -22,7 +24,7 @@ In Vercel, open **Settings > Environment Variables**, add these, then redeploy:
 | `FORMS_TO_EMAIL`   | The inbox that should receive enquiries. Until you verify a domain in Resend, this must be the email you signed up to Resend with |
 | `FORMS_FROM_EMAIL` | Optional. A sender on your verified domain, e.g. `Website <hello@yourdomain.com>`                                                 |
 
-Until these are set, visitors who submit a form see an error message and are pointed to WhatsApp.
+Until these are set, the newsletter form shows an error message.
 
 ## Change the content
 
