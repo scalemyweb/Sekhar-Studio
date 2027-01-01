@@ -22,11 +22,11 @@ export const projectCategories = ["Residential", "Renovation", "Retail", "Commer
 
 export const projects: Project[] = [
   {
-    slug: "varthur-sanctuary-apartment",
-    title: "The Varthur Sanctuary Apartment",
+    slug: "sanctuary-apartment",
+    title: "The Sanctuary Apartment",
     category: "Residential",
     type: "Turnkey 3BHK",
-    location: "Bengaluru East",
+    location: "Hyderabad",
     summary:
       "A full turnkey interior that turns a bare concrete shell into a calm, layered family home with custom veneer millwork and concealed services.",
     objectives: [
@@ -71,11 +71,11 @@ export const projects: Project[] = [
     services: ["residential-interior-design", "project-management"],
   },
   {
-    slug: "indiranagar-villa-retrofit",
-    title: "Indiranagar 1980s Villa Retrofit",
+    slug: "1980s-villa-retrofit",
+    title: "1980s Villa Retrofit",
     category: "Renovation",
     type: "Heritage revival",
-    location: "Central Bengaluru",
+    location: "Hyderabad",
     summary:
       "A structural and services overhaul that opens up a closed 1980s plan, adds an ergonomic modular kitchen and keeps the home's traditional courtyards.",
     objectives: [
@@ -124,7 +124,7 @@ export const projects: Project[] = [
     title: "Aura Lifestyle Flagship Store",
     category: "Retail",
     type: "Flagship retail",
-    location: "Koramangala, Bengaluru",
+    location: "Hyderabad",
     summary:
       "Retail zoning, customer-flow planning, fire-retardant joinery and focused lighting for a busy lifestyle store with easy-to-shop displays.",
     objectives: [
@@ -169,11 +169,11 @@ export const projects: Project[] = [
     services: ["retail-interior-design", "project-management"],
   },
   {
-    slug: "sobha-dream-acres-kitchen",
-    title: "Sobha Dream Acres Kitchen Suite",
+    slug: "modular-kitchen-suite",
+    title: "Modular Kitchen Suite",
     category: "Residential",
     type: "Modular kitchen",
-    location: "Panathur, Bengaluru",
+    location: "Hyderabad",
     summary:
       "A reconfigured L-shaped kitchen with soft-close hardware, pull-out pantries, an integrated sink and two zones of lighting.",
     objectives: [
@@ -218,11 +218,11 @@ export const projects: Project[] = [
     services: ["residential-interior-design", "3d-visualization"],
   },
   {
-    slug: "hebbal-penthouse",
-    title: "The Hebbal Penthouse",
+    slug: "skyline-penthouse",
+    title: "The Skyline Penthouse",
     category: "Residential",
     type: "4BHK bespoke living",
-    location: "North Bengaluru",
+    location: "Hyderabad",
     summary:
       "A complete turnkey journey that turns a large, raw penthouse into a comfortable home for a multi-generational family.",
     objectives: [
@@ -283,7 +283,7 @@ export const projects: Project[] = [
       },
       {
         label: "Location",
-        value: "North Bengaluru",
+        value: "Hyderabad",
       },
       {
         label: "Scope",
@@ -299,11 +299,11 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "contemporary-villa-bengaluru",
+    slug: "contemporary-villa",
     title: "Contemporary Villa Living",
     category: "Residential",
     type: "Full interior",
-    location: "Bengaluru",
+    location: "Hyderabad",
     summary:
       "Space planning, custom solid-wood joinery, a quiet living lounge and energy-efficient mood lighting for a family villa.",
     objectives: [
@@ -389,7 +389,7 @@ export const projects: Project[] = [
     title: "Heritage Penthouse Renovation",
     category: "Renovation",
     type: "Restoration",
-    location: "Bengaluru",
+    location: "Hyderabad",
     summary:
       "A full civil rework and open plan that brings treasured family heirlooms, including carved teak columns, into a modern home.",
     objectives: [

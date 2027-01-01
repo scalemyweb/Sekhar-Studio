@@ -26,13 +26,13 @@ Until these are set, visitors who submit a form see an error message and are poi
 
 ## Change the content
 
-| What                                   | Where                                                 |
-| -------------------------------------- | ----------------------------------------------------- |
-| Phone, WhatsApp, email, address, hours | `src/content/site.ts`                                 |
-| Services                               | `src/content/services.ts`                             |
-| Projects                               | `src/content/projects.ts`                             |
-| Photos                                 | `public/images`, described in `src/content/images.ts` |
-| Colours, fonts, corners                | `src/styles.css`                                      |
+| What                                                       | Where                                                 |
+| ---------------------------------------------------------- | ----------------------------------------------------- |
+| Phone, WhatsApp, email, social media links, address, hours | `src/content/site.ts`                                 |
+| Services                                                   | `src/content/services.ts`                             |
+| Projects                                                   | `src/content/projects.ts`                             |
+| Photos                                                     | `public/images`, described in `src/content/images.ts` |
+| Colours, fonts, corners                                    | `src/styles.css`                                      |
 
 ## Run it on your computer
 

@@ -37,7 +37,7 @@ export function FloatingWhatsApp() {
     <WhatsAppLink
       location="floating_button"
       className={cn(
-        "fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full bg-ink px-4 py-3 text-ink-foreground shadow-float",
+        "fixed bottom-5 right-5 z-40 inline-flex items-center gap-2.5 rounded-full border border-[#c99a4a] bg-[#050608] px-4 py-3 text-ink-foreground shadow-float",
         "transition-transform hover:scale-105",
       )}
     >

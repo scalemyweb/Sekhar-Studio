@@ -105,7 +105,7 @@ export const services: Service[] = [
       },
     ],
     related: ["space-planning", "3d-visualization", "project-management"],
-    projects: ["varthur-sanctuary-apartment", "hebbal-penthouse", "sobha-dream-acres-kitchen"],
+    projects: ["sanctuary-apartment", "skyline-penthouse", "modular-kitchen-suite"],
   },
   {
     slug: "home-renovation",
@@ -161,7 +161,7 @@ export const services: Service[] = [
       },
     ],
     related: ["space-planning", "2d-technical-drawings", "project-management"],
-    projects: ["indiranagar-villa-retrofit", "heritage-penthouse-renovation"],
+    projects: ["1980s-villa-retrofit", "heritage-penthouse-renovation"],
   },
   {
     slug: "retail-interior-design",
@@ -316,7 +316,7 @@ export const services: Service[] = [
       },
     ],
     related: ["2d-technical-drawings", "3d-visualization", "residential-interior-design"],
-    projects: ["hebbal-penthouse", "varthur-sanctuary-apartment"],
+    projects: ["skyline-penthouse", "sanctuary-apartment"],
   },
   {
     slug: "2d-technical-drawings",
@@ -367,7 +367,7 @@ export const services: Service[] = [
       },
     ],
     related: ["space-planning", "3d-visualization", "project-management"],
-    projects: ["hebbal-penthouse"],
+    projects: ["skyline-penthouse"],
   },
   {
     slug: "3d-visualization",
@@ -418,7 +418,7 @@ export const services: Service[] = [
       },
     ],
     related: ["residential-interior-design", "space-planning", "2d-technical-drawings"],
-    projects: ["hebbal-penthouse", "contemporary-villa-bengaluru"],
+    projects: ["skyline-penthouse", "contemporary-villa"],
   },
   {
     slug: "project-management",
@@ -470,7 +470,7 @@ export const services: Service[] = [
       },
     ],
     related: ["residential-interior-design", "home-renovation", "commercial-interior-design"],
-    projects: ["varthur-sanctuary-apartment", "aura-lifestyle-flagship-store", "hebbal-penthouse"],
+    projects: ["sanctuary-apartment", "aura-lifestyle-flagship-store", "skyline-penthouse"],
   },
 ];
 

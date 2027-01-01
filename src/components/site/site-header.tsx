@@ -1,159 +1,304 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Menu, MessageCircle } from "lucide-react";
+import {
+  CalendarDays,
+  ChevronDown,
+  CircleChevronDown,
+  FileText,
+  Handshake,
+  House,
+  Image,
+  Layers,
+  LayoutGrid,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Phone,
+} from "lucide-react";
+import logoOmSai from "@/assets/logo-om-sai.webp";
+import logoSekhar from "@/assets/logo-sekhar-studio.webp";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { services } from "@/content/services";
-import { Logo } from "./logo";
+import { site } from "@/content/site";
+import { trackEvent } from "@/lib/analytics";
 import { WhatsAppLink } from "./whatsapp-link";
 
-const navLink =
-  "rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground data-[status=active]:bg-secondary data-[status=active]:font-semibold data-[status=active]:text-foreground";
+const menu = [
+  { to: "/", label: "Home", icon: House },
+  { to: "/about", label: "About Us", icon: LayoutGrid },
+  { to: "/services", label: "Services", icon: CircleChevronDown },
+  { to: "/projects", label: "Projects", icon: Layers },
+  { to: "/gallery", label: "Gallery", icon: Image },
+  { to: "/blog", label: "Blog", icon: FileText },
+  { to: "/clients", label: "Clients", icon: Handshake },
+  { to: "/contact", label: "Contact Us", icon: Phone },
+] as const;
+
+const goldButton =
+  "bg-gradient-to-b from-[#fbc864] to-[#eeae3c] text-[#14100a] shadow-none hover:from-[#ffd57f] hover:to-[#f5b94a]";
+
+// The selected page gets the slanted gold tab
+const menuLink =
+  "relative isolate flex h-14 items-center gap-2 whitespace-nowrap px-3 text-[0.95rem] font-medium text-white transition-colors hover:text-[#fbc35a] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#fbc35a] data-[status=active]:text-[#14100a] xl:gap-2.5 xl:px-5 xl:text-base min-[1400px]:px-6 min-[1400px]:text-lg before:absolute before:inset-x-0 before:inset-y-0.5 before:-z-10 before:-skew-x-[22deg] before:bg-gradient-to-b before:from-[#fbc864] before:to-[#eeae3c] before:opacity-0 data-[status=active]:before:opacity-100";
+
+function GoldLine() {
+  return (
+    <div
+      className="h-0.5 bg-[linear-gradient(90deg,#8a5a14,#f5b94a_27%,#8a5a14_50%,#f5b94a_73%,#8a5a14)]"
+      aria-hidden
+    />
+  );
+}
+
+function ContactLinks({ className }: { className?: string }) {
+  return (
+    <ul className={className}>
+      <li>
+        <a
+          href={site.phone.href}
+          onClick={() => trackEvent("phone_click", { location: "header" })}
+          className="flex items-center gap-2 hover:text-[#fbc35a]"
+        >
+          <Phone className="size-4 fill-current text-[#fbc35a]" aria-hidden />
+          {site.phone.display}
+        </a>
+      </li>
+      <li>
+        <a href={site.email.href} className="flex items-center gap-2 hover:text-[#fbc35a]">
+          <Mail className="size-4 text-[#fbc35a]" aria-hidden />
+          {site.email.display}
+        </a>
+      </li>
+      <li className="flex items-center gap-2 lg:max-xl:hidden">
+        <MapPin className="size-4 text-[#fbc35a]" aria-hidden />
+        {site.city}
+      </li>
+    </ul>
+  );
+}
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/90 backdrop-blur-xl">
+    <>
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-card focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-card focus:px-3 focus:py-2"
       >
         Skip to content
       </a>
-      <div className="container-page flex h-20 items-center justify-between gap-4">
-        <Logo />
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+
+      {/* Desktop: logos, slogan and contact details */}
+      <div className="hidden bg-[#050608] font-header text-white lg:block">
+        <div className="relative mx-auto flex max-w-[100rem] items-stretch justify-between overflow-hidden px-8 min-[1700px]:px-12">
           <Link
             to="/"
-            className={navLink}
-            activeOptions={{
-              exact: true,
-            }}
+            aria-label={`${site.fullName} — home`}
+            className="flex items-center gap-6 py-5 xl:gap-5 min-[1700px]:gap-8"
           >
-            Home
+            <span className="flex flex-col items-center gap-3">
+              <img
+                src={logoSekhar}
+                alt=""
+                width={374}
+                height={114}
+                className="h-16 w-auto xl:h-14 min-[1700px]:h-[4.75rem]"
+              />
+              <span className="whitespace-nowrap text-xs font-medium min-[1700px]:text-[0.95rem]">
+                Interior Design <span className="text-[#fbc35a]">|</span> Project Management
+              </span>
+            </span>
+            <span className="h-24 w-px bg-[#c99a4a]" aria-hidden />
+            <span className="flex flex-col items-center gap-3">
+              <img
+                src={logoOmSai}
+                alt=""
+                width={300}
+                height={100}
+                className="h-16 w-auto xl:h-14 min-[1700px]:h-[4.75rem]"
+              />
+              <span className="whitespace-nowrap text-xs font-medium min-[1700px]:text-[0.95rem]">
+                Construction <span className="text-[#fbc35a]">|</span> Turnkey Solutions
+              </span>
+            </span>
           </Link>
-          <Link to="/about" className={navLink}>
-            About Us
-          </Link>
-          <div className="group relative">
-            <Link to="/services" className={`${navLink} inline-flex items-center gap-1`}>
-              Services
-              <ChevronDown className="size-3.5" aria-hidden />
-            </Link>
-            <div className="invisible absolute left-0 top-full w-72 pt-2 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
-              <ul className="rounded-lg border border-border bg-popover py-2 shadow-lift">
-                {services.map((service) => (
-                  <li key={service.slug}>
-                    <Link
-                      to="/services/$slug"
-                      params={{
-                        slug: service.slug,
-                      }}
-                      className="block px-4 py-2 text-sm text-muted-foreground hover:bg-surface-low hover:text-foreground"
-                    >
-                      {service.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
+
+          <span
+            className="hidden mx-3 w-1 shrink-0 -skew-x-[22deg] bg-gradient-to-b from-[#fbc864] to-[#c98a25] xl:block"
+            aria-hidden
+          />
+
+          <p className="hidden flex-col items-center justify-center whitespace-nowrap px-5 text-lg font-semibold leading-snug min-[1400px]:text-xl min-[1700px]:text-2xl xl:flex">
+            <span>
+              Design Globally. <span className="text-[#fbc35a]">Build Locally.</span>
+            </span>
+            <span className="italic text-[#fbc35a]">Deliver Excellence.</span>
+            <svg
+              viewBox="0 0 370 36"
+              className="mt-1 h-5 w-48 min-[1700px]:h-6 min-[1700px]:w-60"
+              fill="none"
+              aria-hidden
+            >
+              <path
+                d="M2 9C70 2 150 1 203 7c-20 6-36 13-46 24 60-12 130-14 210-4"
+                stroke="#e0a03a"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </p>
+
+          <div className="flex flex-col items-end justify-center gap-4">
+            <ContactLinks className="flex items-center whitespace-nowrap text-[0.8rem] font-medium min-[1700px]:text-sm [&>li+li]:ml-3 [&>li+li]:border-l [&>li+li]:border-[#c99a4a] [&>li+li]:pl-3" />
+            <Button asChild className={`${goldButton} h-12 rounded-lg px-6 text-lg`}>
+              <Link to="/contact">
+                <CalendarDays className="!size-5" aria-hidden />
+                Get a Free Consultation
+              </Link>
+            </Button>
           </div>
-          <Link to="/projects" className={navLink}>
-            Projects
-          </Link>
-          <Link to="/contact" className={navLink}>
-            Contact
-          </Link>
-        </nav>
-        <div className="flex items-center gap-2">
-          <WhatsAppLink
-            location="header"
-            className="hidden items-center gap-2 rounded-full border border-border-strong/60 bg-secondary px-3 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-surface-high md:inline-flex"
-          >
-            <span className="size-2 rounded-full bg-primary" aria-hidden />
-            Chat on WhatsApp
-          </WhatsAppLink>
-          <Button asChild size="sm" className="hidden h-9 px-4 sm:inline-flex">
-            <Link to="/contact">Book free consultation</Link>
-          </Button>
-          <Sheet open={open} onOpenChange={setOpen}>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open menu">
-                <Menu className="size-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-[88vw] max-w-sm overflow-y-auto bg-background">
-              <SheetHeader>
-                <SheetTitle className="text-left font-display">Menu</SheetTitle>
-              </SheetHeader>
-              <nav
-                aria-label="Mobile"
-                className="mt-2 flex flex-col gap-1 px-4 pb-8"
-                onClick={() => setOpen(false)}
-              >
-                <Link
-                  to="/"
-                  className="rounded-md px-3 py-3 text-base font-medium hover:bg-secondary"
-                  activeOptions={{
-                    exact: true,
-                  }}
-                >
-                  Home
-                </Link>
-                <Link
-                  to="/about"
-                  className="rounded-md px-3 py-3 text-base font-medium hover:bg-secondary"
-                >
-                  About Us
-                </Link>
-                <Link
-                  to="/services"
-                  className="rounded-md px-3 py-3 text-base font-medium hover:bg-secondary"
-                >
-                  Services
-                </Link>
-                <ul className="mb-2 ml-3 border-l border-border pl-3">
-                  {services.map((service) => (
-                    <li key={service.slug}>
-                      <Link
-                        to="/services/$slug"
-                        params={{
-                          slug: service.slug,
-                        }}
-                        className="block rounded px-2 py-2 text-sm text-muted-foreground hover:text-foreground"
-                      >
-                        {service.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to="/projects"
-                  className="rounded-md px-3 py-3 text-base font-medium hover:bg-secondary"
-                >
-                  Projects
-                </Link>
-                <Link
-                  to="/contact"
-                  className="rounded-md px-3 py-3 text-base font-medium hover:bg-secondary"
-                >
-                  Contact
-                </Link>
-                <Button asChild size="lg" className="mt-4">
-                  <Link to="/contact">Book free consultation</Link>
-                </Button>
-                <WhatsAppLink
-                  location="mobile_menu"
-                  className="mt-2 inline-flex h-12 items-center justify-center gap-2 rounded-md border border-border-strong text-sm font-semibold"
-                >
-                  <MessageCircle className="size-4 text-gold" aria-hidden />
-                  Chat on WhatsApp
-                </WhatsAppLink>
-              </nav>
-            </SheetContent>
-          </Sheet>
         </div>
+        <GoldLine />
       </div>
-    </header>
+
+      <header className="sticky top-0 z-50 border-b border-white/15 bg-[#050608] font-header text-white">
+        {/* Desktop menu: stays at the top while scrolling */}
+        <nav
+          aria-label="Primary"
+          className="mx-auto hidden max-w-[100rem] items-center justify-between px-6 lg:flex xl:px-4 min-[1700px]:px-8"
+        >
+          {menu.map(({ to, label, icon: Icon }) => {
+            const link = (
+              <Link key={to} to={to} className={menuLink} activeOptions={{ exact: to === "/" }}>
+                <Icon className="size-5 xl:size-6" strokeWidth={1.75} aria-hidden />
+                {label}
+                {to === "/services" && <ChevronDown className="size-4" aria-hidden />}
+              </Link>
+            );
+            if (to !== "/services") return link;
+            return (
+              <div key={to} className="group relative">
+                {link}
+                <div className="invisible absolute left-0 top-full w-72 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+                  <ul className="rounded-b-lg border border-t-0 border-white/15 bg-[#0b0d11] py-2 shadow-float">
+                    {services.map((service) => (
+                      <li key={service.slug}>
+                        <Link
+                          to="/services/$slug"
+                          params={{ slug: service.slug }}
+                          className="block px-5 py-2 text-[0.95rem] text-white/85 hover:bg-white/10 hover:text-[#fbc35a]"
+                        >
+                          {service.title}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
+        </nav>
+
+        {/* Phones and tablets */}
+        <div className="container-page flex h-[4.5rem] items-center justify-between gap-3 lg:hidden">
+          <Link
+            to="/"
+            aria-label={`${site.fullName} — home`}
+            className="flex min-w-0 items-center gap-3 sm:gap-4"
+          >
+            <img
+              src={logoSekhar}
+              alt=""
+              width={374}
+              height={114}
+              className="h-9 w-auto min-[400px]:h-10 sm:h-12"
+            />
+            <span className="h-9 w-px shrink-0 bg-[#c99a4a]" aria-hidden />
+            <img
+              src={logoOmSai}
+              alt=""
+              width={300}
+              height={100}
+              className="h-9 w-auto min-[400px]:h-10 sm:h-12"
+            />
+          </Link>
+          <div className="flex items-center gap-2">
+            <Button asChild className={`${goldButton} hidden md:inline-flex`}>
+              <Link to="/contact">Get a Free Consultation</Link>
+            </Button>
+            <Sheet open={open} onOpenChange={setOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-white hover:bg-white/10 hover:text-white"
+                  aria-label="Open menu"
+                >
+                  <Menu className="!size-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side="right"
+                className="w-[88vw] max-w-sm overflow-y-auto border-white/15 bg-[#050608] font-header text-white"
+              >
+                <SheetHeader>
+                  <SheetTitle className="text-left text-white">Menu</SheetTitle>
+                </SheetHeader>
+                <nav
+                  aria-label="Mobile"
+                  className="mt-4 flex flex-col pb-8"
+                  onClick={() => setOpen(false)}
+                >
+                  {menu.map(({ to, label, icon: Icon }) => (
+                    <div key={to}>
+                      <Link
+                        to={to}
+                        activeOptions={{ exact: to === "/" }}
+                        className="flex items-center gap-3 rounded-md px-3 py-3 text-lg font-medium hover:bg-white/10 data-[status=active]:bg-[#f5b94a] data-[status=active]:text-[#14100a]"
+                      >
+                        <Icon className="size-5" strokeWidth={1.75} aria-hidden />
+                        {label}
+                      </Link>
+                      {to === "/services" && (
+                        <ul className="mb-2 ml-5 border-l border-[#c99a4a]/60 pl-4">
+                          {services.map((service) => (
+                            <li key={service.slug}>
+                              <Link
+                                to="/services/$slug"
+                                params={{ slug: service.slug }}
+                                className="block py-2 text-[0.95rem] text-white/80 hover:text-[#fbc35a]"
+                              >
+                                {service.title}
+                              </Link>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  ))}
+                  <Button asChild size="lg" className={`${goldButton} mt-5 text-base`}>
+                    <Link to="/contact">
+                      <CalendarDays aria-hidden />
+                      Get a Free Consultation
+                    </Link>
+                  </Button>
+                  <WhatsAppLink
+                    location="mobile_menu"
+                    className="mt-3 inline-flex h-12 items-center justify-center gap-2 rounded-md border border-[#c99a4a] text-base font-semibold"
+                  >
+                    <MessageCircle className="size-4 text-[#fbc35a]" aria-hidden />
+                    Chat on WhatsApp
+                  </WhatsAppLink>
+                  <ContactLinks className="mt-6 space-y-3 px-3 text-[0.95rem]" />
+                </nav>
+              </SheetContent>
+            </Sheet>
+          </div>
+        </div>
+      </header>
+    </>
   );
 }

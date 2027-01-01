@@ -14,13 +14,20 @@ export const site = {
   email: {
     display: "contact@sekhardesignstudio.com",
     href: "mailto:contact@sekhardesignstudio.com",
-    pending: true,
   },
   address: {
     display: "Studio address to be confirmed",
     pending: true,
   },
-  serviceAreas: "Bengaluru & Hyderabad (to be confirmed)",
+  city: "Hyderabad, TS",
+  serviceAreas: "Hyderabad & Vijayawada",
+  /** Paste the full address of each page, e.g. "https://www.instagram.com/yourname". Until then the button shows but does nothing. */
+  social: [
+    { label: "Instagram", href: "https://www.instagram.com/sekharinteriorstudio" },
+    { label: "Facebook", href: "https://www.facebook.com/share/1CxN431o9J/" },
+    { label: "YouTube", href: "https://www.youtube.com/@sekharinteriorstudio" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/venkata-boddapati-b39175457/" },
+  ],
   hours: ["Mon – Sat: 9:30 AM – 7:00 PM IST", "Sunday: by appointment"],
   defaultWhatsappMessage:
     "Hello, I am interested in your interior design and renovation services. I would like to discuss my project.",

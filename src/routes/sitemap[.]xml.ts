@@ -15,6 +15,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           ...services.map((service) => `/services/${service.slug}`),
           "/projects",
           ...projects.map((project) => `/projects/${project.slug}`),
+          "/gallery",
           "/contact",
           "/privacy-policy",
         ];

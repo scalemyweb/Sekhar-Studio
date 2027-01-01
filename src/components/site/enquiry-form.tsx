@@ -257,7 +257,7 @@ export function EnquiryForm({
         <Field id={fieldId("location")} label="Project location" optional>
           <input
             id={fieldId("location")}
-            placeholder="e.g. Indiranagar, Bengaluru"
+            placeholder="e.g. Nagole, Hyderabad"
             className={inputClass}
             value={values.location}
             onChange={(event) => update("location", event.target.value)}
