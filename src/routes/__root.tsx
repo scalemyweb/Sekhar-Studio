@@ -12,7 +12,7 @@ import {
 
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { FloatingWhatsApp } from "@/components/site/whatsapp-link";
+import { FloatingCall, FloatingWhatsApp } from "@/components/site/whatsapp-link";
 import appCss from "../styles.css?url";
 
 // Vercel provides the live domain at build time; link previews need a full image address.
@@ -74,6 +74,7 @@ function RootLayout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <FloatingCall />
       <FloatingWhatsApp />
     </>
   );

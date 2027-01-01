@@ -190,8 +190,8 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-[#c99a4a]/50">
-        {/* Extra space at the bottom keeps the floating WhatsApp button off the text */}
-        <div className="container-page flex flex-col gap-2 pb-24 pt-6 lg:pb-7 text-sm text-white/70 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
+        {/* Extra space at the bottom keeps the floating call and WhatsApp buttons off the text */}
+        <div className="container-page flex flex-col gap-2 pb-24 pt-6 text-sm text-white/70 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8">
           <p>
             © {new Date().getFullYear()} {site.fullName}. All rights reserved.
           </p>
