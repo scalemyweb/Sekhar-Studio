@@ -1,0 +1,213 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+/* Brand colours, corners and shadows. Change a value here and it updates everywhere. */
+:root {
+  --radius: 0.375rem;
+  --background: oklch(98.3% 0.005 78.3);
+  --foreground: oklch(22.5% 0.004 128.7);
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(22.5% 0.004 128.7);
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(22.5% 0.004 128.7);
+  --surface-low: oklch(96.5% 0.005 78.3);
+  --secondary: oklch(94.9% 0.004 91.4);
+  --secondary-foreground: oklch(22.5% 0.004 128.7);
+  --surface-high: oklch(93.2% 0.005 78.3);
+  --muted: oklch(95.5% 0.008 61.5);
+  --muted-foreground: oklch(39.8% 0.03 74.7);
+  --accent: oklch(93.2% 0.005 78.3);
+  --accent-foreground: oklch(22.5% 0.004 128.7);
+  --primary: oklch(67.1% 0.136 75.7);
+  --primary-foreground: oklch(22.2% 0.006 271.1);
+  --primary-hover: oklch(73.1% 0.142 77.6);
+  --primary-soft: oklch(91.5% 0.069 74.5);
+  --gold: oklch(48.7% 0.102 76.1);
+  --ink: oklch(22.2% 0.006 271.1);
+  --ink-foreground: oklch(95.6% 0.005 78.3);
+  --ink-muted: oklch(78% 0.01 78);
+  --destructive: oklch(50.6% 0.193 27.7);
+  --destructive-foreground: oklch(100% 0 0);
+  --success: oklch(47% 0.1 150);
+  --border: oklch(91.7% 0.013 82.4);
+  --border-strong: oklch(82.9% 0.034 73.1);
+  --input: oklch(82.9% 0.034 73.1);
+  --ring: oklch(82.3% 0.147 81.3);
+  --shadow-rest:
+    0 2px 8px -2px oklch(22.2% 0.006 271.1/0.05), 0 1px 4px -1px oklch(67.1% 0.136 75.7/0.04);
+  --shadow-hover:
+    0 12px 28px -6px oklch(22.2% 0.006 271.1/0.1), 0 4px 12px -2px oklch(67.1% 0.136 75.7/0.08);
+  --shadow-overlay: 0 24px 48px -12px oklch(22.2% 0.006 271.1/0.18);
+  --gradient-photo-fade: linear-gradient(to top, oklch(22.2% 0.006 271.1/0.85), transparent 60%);
+}
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-surface-low: var(--surface-low);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-surface-high: var(--surface-high);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 8px);
+
+  --shadow-card: var(--shadow-rest);
+  --shadow-lift: var(--shadow-hover);
+  --shadow-float: var(--shadow-overlay);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: "Playfair Display", ui-serif, Georgia, serif;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    font-weight: 600;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    :before,
+    :after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Typography */
+@utility text-label {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.33;
+}
+
+@utility text-display {
+  font-family: "Playfair Display", ui-serif, Georgia, serif;
+  letter-spacing: -0.02em;
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.18;
+}
+
+@utility text-headline-lg {
+  font-family: "Playfair Display", ui-serif, Georgia, serif;
+  font-size: clamp(1.875rem, 1.4rem + 1.5vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@utility text-headline-md {
+  font-family: "Playfair Display", ui-serif, Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+@utility text-headline-sm {
+  font-family: "Playfair Display", ui-serif, Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.36;
+}
+
+@utility text-title {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.01em;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+@utility text-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+/* Layout */
+@utility container-page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (width >= 768px) {
+    padding-inline: 2rem;
+  }
+  @media (width >= 1024px) {
+    padding-inline: 3rem;
+  }
+}
+
+@utility section-y {
+  padding-block: 4rem;
+  @media (width >= 1024px) {
+    padding-block: 6rem;
+  }
+}
+
+/* Decoration */
+@utility blueprint-grid {
+  background-image:
+    linear-gradient(var(--color-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@utility photo-fade {
+  background-image: var(--gradient-photo-fade);
+}
