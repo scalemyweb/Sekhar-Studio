@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation } from "@tanstack/react-router";
 import {
   CalendarDays,
   ChevronDown,
@@ -22,6 +22,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 import { services } from "@/content/services";
 import { site } from "@/content/site";
 import { trackEvent } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 import { WhatsAppLink } from "./whatsapp-link";
 
 const menu = [
@@ -80,6 +81,16 @@ function ContactLinks({ className }: { className?: string }) {
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const menuRow = useRef<HTMLElement>(null);
+  const { pathname } = useLocation();
+
+  // On phones, slide the menu row so that the current page's gold tab is in view
+  useEffect(() => {
+    const row = menuRow.current;
+    const tab = row?.querySelector<HTMLElement>('[data-status="active"]');
+    if (row) row.scrollLeft = tab ? tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2 : 0;
+  }, [pathname]);
+
   return (
     <>
       <a
@@ -139,6 +150,47 @@ export function SiteHeader() {
         <GoldLine />
       </div>
 
+      {/* Phones and tablets: the same banner, arranged to fit */}
+      <div className="bg-[#050608] font-header text-white lg:hidden">
+        <div className="mx-auto flex max-w-2xl items-stretch overflow-hidden pl-3 pr-3 sm:pl-6">
+          <Link
+            to="/"
+            aria-label={`${site.fullName} — home`}
+            className="my-2.5 shrink-0 self-center rounded-full"
+          >
+            <img
+              src={logoRound}
+              alt=""
+              width={480}
+              height={480}
+              className="size-[6.5rem] min-[350px]:size-32 sm:size-40"
+            />
+          </Link>
+          <span
+            className="ml-5 w-[3px] shrink-0 -skew-x-[12deg] bg-gradient-to-b from-[#fbc864] to-[#c98a25] sm:ml-9"
+            aria-hidden
+          />
+          <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-2.5 py-3 pl-4">
+            <p className="whitespace-nowrap text-center text-[1.05rem] font-semibold leading-snug min-[380px]:text-lg sm:text-2xl">
+              <span className="block">Design Globally.</span>
+              <span className="block text-[#fbc35a]">Build Locally.</span>
+              <span className="block italic text-[#fbc35a]">Deliver Excellence.</span>
+            </p>
+            <Button
+              asChild
+              className={`${goldButton} h-9 gap-1.5 px-2 text-xs min-[350px]:px-2.5 min-[350px]:text-[0.8rem] sm:h-11 sm:px-5 sm:text-base`}
+            >
+              <Link to="/contact">
+                <CalendarDays aria-hidden />
+                Get a Free Consultation
+              </Link>
+            </Button>
+          </div>
+        </div>
+        <ContactLinks className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-white/15 px-3 py-2.5 text-[0.8rem] font-medium sm:text-sm max-sm:[&>li:nth-child(2)]:order-last" />
+        <GoldLine />
+      </div>
+
       <header className="sticky top-0 z-50 border-b border-white/15 bg-[#050608] font-header text-white">
         {/* Desktop menu: stays at the top while scrolling */}
         <nav
@@ -177,15 +229,26 @@ export function SiteHeader() {
           })}
         </nav>
 
-        {/* Phones and tablets */}
-        <div className="container-page flex h-[6.5rem] items-center justify-between gap-3 lg:hidden">
-          <Link to="/" aria-label={`${site.fullName} — home`} className="shrink-0 rounded-full">
-            <img src={logoRound} alt="" width={480} height={480} className="size-24" />
-          </Link>
-          <div className="flex items-center gap-2">
-            <Button asChild className={`${goldButton} hidden md:inline-flex`}>
-              <Link to="/contact">Get a Free Consultation</Link>
-            </Button>
+        {/* Phones and tablets: the same menu row, which slides sideways, with the full menu button */}
+        <div className="flex h-12 items-center lg:hidden">
+          <nav
+            ref={menuRow}
+            aria-label="Pages"
+            className="relative flex h-full min-w-0 flex-1 overflow-x-auto pl-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {menu.map(({ to, label, icon: Icon }) => (
+              <Link
+                key={to}
+                to={to}
+                className={cn(menuLink, "h-full shrink-0 px-4")}
+                activeOptions={{ exact: to === "/" }}
+              >
+                <Icon className="size-[1.1rem]" strokeWidth={1.75} aria-hidden />
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <div className="flex h-full shrink-0 items-center border-l border-[#c99a4a]/60 px-1.5">
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
                 <Button
