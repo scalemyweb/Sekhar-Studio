@@ -1,8 +1,8 @@
 /** Studio details used across the whole site. Edit here once and every page updates. */
 export const site = {
-  name: "Sekhar Design Studio",
+  name: "Sekhar Studio",
   partner: "Om Sai Associates",
-  fullName: "Sekhar Design Studio & Om Sai Associates",
+  fullName: "Sekhar Studio & Om Sai Associates",
   tagline: "Beautiful Spaces. Thoughtful Design. Affordable Solutions.",
   description:
     "Interior design, home renovation and commercial fit-out studio in India. Residential interiors, retail and commercial spaces, space planning, 2D drawings, 3D visualisation and end-to-end project management.",

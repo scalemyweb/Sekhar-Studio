@@ -8,12 +8,12 @@ import { site } from "@/content/site";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: `About Us | Sekhar Design Studio & Om Sai Associates` },
+      { title: `About Us | Sekhar Studio & Om Sai Associates` },
       {
         name: `description`,
-        content: `Meet Sekhar Design Studio & Om Sai Associates — an interior design and renovation team committed to quality, practical engineering and affordable solutions.`,
+        content: `Meet Sekhar Studio & Om Sai Associates — an interior design and renovation team committed to quality, practical engineering and affordable solutions.`,
       },
-      { property: `og:title`, content: `About Sekhar Design Studio & Om Sai Associates` },
+      { property: `og:title`, content: `About Sekhar Studio & Om Sai Associates` },
       { property: `og:description`, content: `Our story, design philosophy and how we work.` },
       { property: `og:type`, content: `website` },
       { name: `twitter:card`, content: `summary_large_image` },

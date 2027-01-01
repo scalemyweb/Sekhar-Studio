@@ -26,13 +26,13 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Sekhar Design Studio & Om Sai Associates" },
+      { title: "Sekhar Studio & Om Sai Associates" },
       {
         name: "description",
         content: "Interior design, renovation and commercial fit-out studio in India.",
       },
       { name: "theme-color", content: "#fbf9f6" },
-      { property: "og:site_name", content: "Sekhar Design Studio & Om Sai Associates" },
+      { property: "og:site_name", content: "Sekhar Studio & Om Sai Associates" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { property: "og:image", content: shareImage },

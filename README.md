@@ -1,4 +1,4 @@
-# Sekhar Design Studio & Om Sai Associates
+# Sekhar Studio & Om Sai Associates
 
 The studio website: home, about, 8 services, 8 projects, contact and privacy policy.
 Built with TanStack Start (React) and Tailwind CSS.

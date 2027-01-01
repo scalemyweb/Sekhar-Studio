@@ -6,12 +6,12 @@ import { services } from "@/content/services";
 export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
-      { title: `Interior Design & Renovation Services | Sekhar Design Studio` },
+      { title: `Interior Design & Renovation Services | Sekhar Studio` },
       {
         name: `description`,
         content: `Residential and commercial interior design, home renovation, retail design, space planning, 2D drawings, 3D visualization and end-to-end project managemenentry.`,
       },
-      { property: `og:title`, content: `Our Services | Sekhar Design Studio & Om Sai Associates` },
+      { property: `og:title`, content: `Our Services | Sekhar Studio & Om Sai Associates` },
       {
         property: `og:description`,
         content: `Eight design and build services, delivered by one coordinated team.`,

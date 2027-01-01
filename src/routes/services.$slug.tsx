@@ -33,9 +33,9 @@ export const Route = createFileRoute("/services/$slug")({
     return entry
       ? {
           meta: [
-            { title: `${entry.title} | Sekhar Design Studio & Om Sai Associates` },
+            { title: `${entry.title} | Sekhar Studio & Om Sai Associates` },
             { name: `description`, content: entry.short },
-            { property: `og:title`, content: `${entry.title} | Sekhar Design Studio` },
+            { property: `og:title`, content: `${entry.title} | Sekhar Studio` },
             { property: `og:description`, content: entry.short },
             { property: `og:type`, content: `website` },
             { name: `twitter:card`, content: `summary_large_image` },
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/services/$slug")({
         }
       : {
           meta: [
-            { title: `Service not found | Sekhar Design Studio` },
+            { title: `Service not found | Sekhar Studio` },
             { name: `robots`, content: `noindex` },
           ],
         };

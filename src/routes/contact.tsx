@@ -21,12 +21,12 @@ export const Route = createFileRoute("/contact")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: `Contact & Free Consultation | Sekhar Design Studio & Om Sai Associates` },
+      { title: `Contact & Free Consultation | Sekhar Studio & Om Sai Associates` },
       {
         name: `description`,
         content: `Tell us about your home or business project, or chat with us on WhatsApp. Request a free interior design consultation.`,
       },
-      { property: `og:title`, content: `Contact Sekhar Design Studio` },
+      { property: `og:title`, content: `Contact Sekhar Studio` },
       {
         property: `og:description`,
         content: `Request a free design consultation or chat with us on WhatsApp.`,

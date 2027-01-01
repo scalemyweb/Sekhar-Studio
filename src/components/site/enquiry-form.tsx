@@ -345,7 +345,7 @@ export function EnquiryForm({
             />
             <label htmlFor={fieldId("privacyAcknowledged")} className="text-sm text-foreground">
               I agree that{" "}
-              <span className="font-semibold">{"Sekhar Design Studio & Om Sai Associates"}</span>
+              <span className="font-semibold">{"Sekhar Studio & Om Sai Associates"}</span>
               {" may use these details to respond to my enquiry, as described in the"}{" "}
               <Link to="/privacy-policy" className="text-gold underline underline-offset-2">
                 privacy policy

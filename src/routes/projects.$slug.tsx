@@ -21,9 +21,9 @@ export const Route = createFileRoute("/projects/$slug")({
     return entry
       ? {
           meta: [
-            { title: `${entry.title} — ${entry.category} Project | Sekhar Design Studio` },
+            { title: `${entry.title} — ${entry.category} Project | Sekhar Studio` },
             { name: `description`, content: entry.summary },
-            { property: `og:title`, content: `${entry.title} | Sekhar Design Studio` },
+            { property: `og:title`, content: `${entry.title} | Sekhar Studio` },
             { property: `og:description`, content: entry.summary },
             { property: `og:type`, content: `article` },
             { name: `twitter:card`, content: `summary_large_image` },
@@ -31,7 +31,7 @@ export const Route = createFileRoute("/projects/$slug")({
         }
       : {
           meta: [
-            { title: `Project not found | Sekhar Design Studio` },
+            { title: `Project not found | Sekhar Studio` },
             { name: `robots`, content: `noindex` },
           ],
         };

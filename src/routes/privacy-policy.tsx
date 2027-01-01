@@ -6,12 +6,12 @@ import { site } from "@/content/site";
 export const Route = createFileRoute("/privacy-policy")({
   head: () => ({
     meta: [
-      { title: `Privacy Policy | Sekhar Design Studio & Om Sai Associates` },
+      { title: `Privacy Policy | Sekhar Studio & Om Sai Associates` },
       {
         name: `description`,
-        content: `How Sekhar Design Studio & Om Sai Associates collect, use and protect your personal information.`,
+        content: `How Sekhar Studio & Om Sai Associates collect, use and protect your personal information.`,
       },
-      { property: `og:title`, content: `Privacy Policy | Sekhar Design Studio` },
+      { property: `og:title`, content: `Privacy Policy | Sekhar Studio` },
       { property: `og:description`, content: `How we handle enquiry and newsletter information.` },
       { property: `og:type`, content: `website` },
       { name: `twitter:card`, content: `summary` },

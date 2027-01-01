@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/blog")({
   head: () => ({
     meta: [
-      { title: "Blog | Sekhar Design Studio & Om Sai Associates" },
+      { title: "Blog | Sekhar Studio & Om Sai Associates" },
       { name: "robots", content: "noindex" },
     ],
   }),

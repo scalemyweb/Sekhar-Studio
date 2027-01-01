@@ -6,7 +6,7 @@ import { projects } from "@/content/projects";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "Gallery | Sekhar Design Studio & Om Sai Associates" },
+      { title: "Gallery | Sekhar Studio & Om Sai Associates" },
       {
         name: "description",
         content: "Photos and design concepts of homes, renovations, stores and workplaces.",

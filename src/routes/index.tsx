@@ -30,12 +30,12 @@ import { site } from "@/content/site";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: `Sekhar Design Studio & Om Sai Associates | Interior Design & Renovation` },
+      { title: `Sekhar Studio & Om Sai Associates | Interior Design & Renovation` },
       {
         name: `description`,
         content: `Beautiful spaces, thoughtful design, affordable solutions. Residential interiors, home renovation, retail and commercial design across urban India.`,
       },
-      { property: `og:title`, content: `Sekhar Design Studio & Om Sai Associates` },
+      { property: `og:title`, content: `Sekhar Studio & Om Sai Associates` },
       {
         property: `og:description`,
         content: `Interior design, renovation and commercial fit-outs — beautiful spaces, thoughtful design, affordable solutions.`,
@@ -132,7 +132,7 @@ function HomePage() {
             </p>
             <p className="text-body-lg mt-6 max-w-xl text-muted-foreground">
               {
-                "Sekhar Design Studio & Om Sai Associates design and renovate homes, stores and workplaces — combining thoughtful design with practical engineering and clear, honest pricing."
+                "Sekhar Studio & Om Sai Associates design and renovate homes, stores and workplaces — combining thoughtful design with practical engineering and clear, honest pricing."
               }
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">

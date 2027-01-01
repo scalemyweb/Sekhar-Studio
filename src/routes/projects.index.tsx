@@ -12,12 +12,12 @@ export const Route = createFileRoute("/projects/")({
   validateSearch: searchSchema,
   head: () => ({
     meta: [
-      { title: `Projects & Portfolio | Sekhar Design Studio & Om Sai Associates` },
+      { title: `Projects & Portfolio | Sekhar Studio & Om Sai Associates` },
       {
         name: `description`,
-        content: `Residential interiors, renovations, retail and commercial projects by Sekhar Design Studio & Om Sai Associates.`,
+        content: `Residential interiors, renovations, retail and commercial projects by Sekhar Studio & Om Sai Associates.`,
       },
-      { property: `og:title`, content: `Our Projects | Sekhar Design Studio` },
+      { property: `og:title`, content: `Our Projects | Sekhar Studio` },
       {
         property: `og:description`,
         content: `Browse residential, renovation, retail and commercial projects.`,
