@@ -16,8 +16,7 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import logoOmSai from "@/assets/logo-om-sai.webp";
-import logoSekhar from "@/assets/logo-sekhar-studio.webp";
+import logoRound from "@/assets/logo-round.webp";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { services } from "@/content/services";
@@ -90,47 +89,23 @@ export function SiteHeader() {
         Skip to content
       </a>
 
-      {/* Desktop: logos, slogan and contact details */}
+      {/* Desktop: logo, slogan and contact details */}
       <div className="hidden bg-[#050608] font-header text-white lg:block">
         <div className="relative mx-auto flex max-w-[100rem] items-stretch justify-between overflow-hidden px-8 min-[1700px]:px-12">
           <Link
             to="/"
             aria-label={`${site.fullName} — home`}
-            className="flex items-center gap-6 py-5 xl:gap-5 min-[1700px]:gap-8"
+            className="my-2.5 shrink-0 rounded-full"
           >
-            <span className="flex flex-col items-center gap-3">
-              <img
-                src={logoSekhar}
-                alt=""
-                width={374}
-                height={114}
-                className="h-16 w-auto xl:h-14 min-[1700px]:h-[4.75rem]"
-              />
-              <span className="whitespace-nowrap text-xs font-medium min-[1700px]:text-[0.95rem]">
-                Interior Design <span className="text-[#fbc35a]">|</span> Project Management
-              </span>
-            </span>
-            <span className="h-24 w-px bg-[#c99a4a]" aria-hidden />
-            <span className="flex flex-col items-center gap-3">
-              <img
-                src={logoOmSai}
-                alt=""
-                width={300}
-                height={100}
-                className="h-16 w-auto xl:h-14 min-[1700px]:h-[4.75rem]"
-              />
-              <span className="whitespace-nowrap text-xs font-medium min-[1700px]:text-[0.95rem]">
-                Construction <span className="text-[#fbc35a]">|</span> Turnkey Solutions
-              </span>
-            </span>
+            <img src={logoRound} alt="" width={480} height={480} className="size-36 xl:size-40" />
           </Link>
 
           <span
-            className="hidden mx-3 w-1 shrink-0 -skew-x-[22deg] bg-gradient-to-b from-[#fbc864] to-[#c98a25] min-[1360px]:block"
+            className="mx-3 w-1 shrink-0 -skew-x-[22deg] bg-gradient-to-b from-[#fbc864] to-[#c98a25]"
             aria-hidden
           />
 
-          <p className="hidden flex-col items-center justify-center whitespace-nowrap px-5 text-lg font-semibold leading-snug min-[1400px]:text-xl min-[1700px]:text-[1.35rem] min-[1360px]:flex">
+          <p className="flex flex-col items-center justify-center whitespace-nowrap px-4 text-xl font-semibold leading-snug xl:text-2xl min-[1400px]:text-[1.75rem]">
             <span>
               Design Globally. <span className="text-[#fbc35a]">Build Locally.</span>
             </span>
@@ -203,27 +178,9 @@ export function SiteHeader() {
         </nav>
 
         {/* Phones and tablets */}
-        <div className="container-page flex h-[4.5rem] items-center justify-between gap-3 lg:hidden">
-          <Link
-            to="/"
-            aria-label={`${site.fullName} — home`}
-            className="flex min-w-0 items-center gap-3 sm:gap-4"
-          >
-            <img
-              src={logoSekhar}
-              alt=""
-              width={374}
-              height={114}
-              className="h-9 w-auto min-[400px]:h-10 sm:h-12"
-            />
-            <span className="h-9 w-px shrink-0 bg-[#c99a4a]" aria-hidden />
-            <img
-              src={logoOmSai}
-              alt=""
-              width={300}
-              height={100}
-              className="h-9 w-auto min-[400px]:h-10 sm:h-12"
-            />
+        <div className="container-page flex h-[6.5rem] items-center justify-between gap-3 lg:hidden">
+          <Link to="/" aria-label={`${site.fullName} — home`} className="shrink-0 rounded-full">
+            <img src={logoRound} alt="" width={480} height={480} className="size-24" />
           </Link>
           <div className="flex items-center gap-2">
             <Button asChild className={`${goldButton} hidden md:inline-flex`}>
