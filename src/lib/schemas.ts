@@ -58,7 +58,7 @@ export const enquirySchema = z
       .transform((value) => value || undefined)
       .refine(
         (value) => !value || phonePattern.test(value),
-        "Please enter a valid phone number, e.g. 98765 43210.",
+        "Please enter a valid 10-digit phone number.",
       ),
     projectType: z.enum(projectTypes, {
       error: "Please choose a project type.",

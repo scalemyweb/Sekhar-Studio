@@ -6,12 +6,10 @@ export const site = {
   tagline: "Beautiful Spaces. Thoughtful Design. Affordable Solutions.",
   description:
     "Interior design, home renovation and commercial fit-out studio in India. Residential interiors, retail and commercial spaces, space planning, 2D drawings, 3D visualisation and end-to-end project management.",
-  whatsappNumber: "919876543210",
-  whatsappPending: true,
+  whatsappNumber: "919030893533",
   phone: {
-    display: "+91 98765 43210",
-    href: "tel:+919876543210",
-    pending: true,
+    display: "+91 90308 93533",
+    href: "tel:+919030893533",
   },
   email: {
     display: "contact@sekhardesignstudio.com",

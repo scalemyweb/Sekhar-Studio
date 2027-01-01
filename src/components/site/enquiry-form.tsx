@@ -230,7 +230,7 @@ export function EnquiryForm({
             id={fieldId("phone")}
             type="tel"
             autoComplete="tel"
-            placeholder="+91 98765 43210"
+            placeholder="+91 XXXXX XXXXX"
             className={inputClass}
             value={values.phone}
             onChange={(event) => update("phone", event.target.value)}
