@@ -12,8 +12,8 @@ export const site = {
     href: "tel:+919030893533",
   },
   email: {
-    display: "contact@sekhardesignstudio.com",
-    href: "mailto:contact@sekhardesignstudio.com",
+    display: "info@sekharstudio.in",
+    href: "mailto:info@sekharstudio.in",
   },
   address: {
     display: "Hyderabad & Vijayawada",
