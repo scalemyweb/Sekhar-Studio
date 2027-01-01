@@ -16,10 +16,8 @@ export const site = {
     href: "mailto:contact@sekhardesignstudio.com",
   },
   address: {
-    display: "Studio address to be confirmed",
-    pending: true,
+    display: "Hyderabad & Vijayawada",
   },
-  city: "Hyderabad, TS",
   serviceAreas: "Hyderabad & Vijayawada",
   /** Paste the full address of each page, e.g. "https://www.instagram.com/yourname". Until then the button shows but does nothing. */
   social: [

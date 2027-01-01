@@ -141,8 +141,7 @@ function ContactPage() {
               <DetailRow icon={MapPin} label="Studio">
                 {site.address.display}
                 <span className="block text-xs text-muted-foreground">
-                  {"Serving "}
-                  {site.serviceAreas}. Site visits by appointment.
+                  Site visits by appointment.
                 </span>
               </DetailRow>
               <DetailRow icon={Clock} label="Hours">

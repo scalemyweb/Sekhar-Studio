@@ -73,7 +73,7 @@ function ContactLinks({ className }: { className?: string }) {
       </li>
       <li className="flex items-center gap-2 lg:max-xl:hidden">
         <MapPin className="size-4 text-[#fbc35a]" aria-hidden />
-        {site.city}
+        {site.address.display}
       </li>
     </ul>
   );
@@ -126,11 +126,11 @@ export function SiteHeader() {
           </Link>
 
           <span
-            className="hidden mx-3 w-1 shrink-0 -skew-x-[22deg] bg-gradient-to-b from-[#fbc864] to-[#c98a25] xl:block"
+            className="hidden mx-3 w-1 shrink-0 -skew-x-[22deg] bg-gradient-to-b from-[#fbc864] to-[#c98a25] min-[1360px]:block"
             aria-hidden
           />
 
-          <p className="hidden flex-col items-center justify-center whitespace-nowrap px-5 text-lg font-semibold leading-snug min-[1400px]:text-xl min-[1700px]:text-2xl xl:flex">
+          <p className="hidden flex-col items-center justify-center whitespace-nowrap px-5 text-lg font-semibold leading-snug min-[1400px]:text-xl min-[1700px]:text-[1.35rem] min-[1360px]:flex">
             <span>
               Design Globally. <span className="text-[#fbc35a]">Build Locally.</span>
             </span>
