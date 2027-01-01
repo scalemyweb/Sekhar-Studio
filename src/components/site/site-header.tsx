@@ -16,7 +16,8 @@ import {
   MessageCircle,
   Phone,
 } from "lucide-react";
-import logoRound from "@/assets/logo-round.webp";
+import headerPhone from "@/assets/header-phone.webp";
+import headerWide from "@/assets/header-wide.webp";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { services } from "@/content/services";
@@ -42,15 +43,6 @@ const goldButton =
 // The selected page gets the slanted gold tab
 const menuLink =
   "relative isolate flex h-14 items-center gap-2 whitespace-nowrap px-3 text-[0.95rem] font-medium text-white transition-colors hover:text-[#fbc35a] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#fbc35a] data-[status=active]:text-[#14100a] xl:gap-2.5 xl:px-5 xl:text-base min-[1400px]:px-6 min-[1400px]:text-lg before:absolute before:inset-x-0 before:inset-y-0.5 before:-z-10 before:-skew-x-[22deg] before:bg-gradient-to-b before:from-[#fbc864] before:to-[#eeae3c] before:opacity-0 data-[status=active]:before:opacity-100";
-
-function GoldLine() {
-  return (
-    <div
-      className="h-0.5 bg-[linear-gradient(90deg,#8a5a14,#f5b94a_27%,#8a5a14_50%,#f5b94a_73%,#8a5a14)]"
-      aria-hidden
-    />
-  );
-}
 
 function ContactLinks({ className }: { className?: string }) {
   return (
@@ -100,96 +92,19 @@ export function SiteHeader() {
         Skip to content
       </a>
 
-      {/* Desktop: logo, slogan and contact details */}
-      <div className="hidden bg-[#050608] font-header text-white lg:block">
-        <div className="relative mx-auto flex max-w-[100rem] items-stretch justify-between overflow-hidden px-8 min-[1700px]:px-12">
-          <Link
-            to="/"
-            aria-label={`${site.fullName} — home`}
-            className="my-2.5 shrink-0 rounded-full"
-          >
-            <img src={logoRound} alt="" width={480} height={480} className="size-36 xl:size-40" />
-          </Link>
-
-          <span
-            className="mx-3 w-1 shrink-0 -skew-x-[22deg] bg-gradient-to-b from-[#fbc864] to-[#c98a25]"
-            aria-hidden
+      {/* The header photo. Phones get the same picture in two rows so that the words stay readable */}
+      <Link to="/" aria-label={`${site.fullName} — home`} className="block bg-[#050608]">
+        <picture>
+          <source media="(min-width: 768px)" srcSet={headerWide} width={2880} height={299} />
+          <img
+            src={headerPhone}
+            alt="Sekhar Studio, interior design and project management. Design globally, build locally, deliver excellence. Om Sai Associates, construction and turnkey solutions."
+            width={1290}
+            height={564}
+            className="block h-auto w-full"
           />
-
-          <p className="flex flex-col items-center justify-center whitespace-nowrap px-4 text-xl font-semibold leading-snug xl:text-2xl min-[1400px]:text-[1.75rem]">
-            <span>
-              Design Globally. <span className="text-[#fbc35a]">Build Locally.</span>
-            </span>
-            <span className="italic text-[#fbc35a]">Deliver Excellence.</span>
-            <svg
-              viewBox="0 0 370 36"
-              className="mt-1 h-5 w-48 min-[1700px]:h-6 min-[1700px]:w-60"
-              fill="none"
-              aria-hidden
-            >
-              <path
-                d="M2 9C70 2 150 1 203 7c-20 6-36 13-46 24 60-12 130-14 210-4"
-                stroke="#e0a03a"
-                strokeWidth="3"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </p>
-
-          <div className="flex flex-col items-end justify-center gap-4">
-            <ContactLinks className="flex items-center whitespace-nowrap text-[0.8rem] font-medium min-[1700px]:text-sm [&>li+li]:ml-3 [&>li+li]:border-l [&>li+li]:border-[#c99a4a] [&>li+li]:pl-3" />
-            <Button asChild className={`${goldButton} h-12 rounded-lg px-6 text-lg`}>
-              <Link to="/contact">
-                <CalendarDays className="!size-5" aria-hidden />
-                Get a Free Consultation
-              </Link>
-            </Button>
-          </div>
-        </div>
-        <GoldLine />
-      </div>
-
-      {/* Phones and tablets: the same banner, arranged to fit */}
-      <div className="bg-[#050608] font-header text-white lg:hidden">
-        <div className="mx-auto flex max-w-2xl items-stretch overflow-hidden pl-3 pr-3 sm:pl-6">
-          <Link
-            to="/"
-            aria-label={`${site.fullName} — home`}
-            className="my-2.5 shrink-0 self-center rounded-full"
-          >
-            <img
-              src={logoRound}
-              alt=""
-              width={480}
-              height={480}
-              className="size-[6.5rem] min-[350px]:size-32 sm:size-40"
-            />
-          </Link>
-          <span
-            className="ml-5 w-[3px] shrink-0 -skew-x-[12deg] bg-gradient-to-b from-[#fbc864] to-[#c98a25] sm:ml-9"
-            aria-hidden
-          />
-          <div className="flex min-w-0 flex-1 flex-col items-center justify-center gap-2.5 py-3 pl-4">
-            <p className="whitespace-nowrap text-center text-[1.05rem] font-semibold leading-snug min-[380px]:text-lg sm:text-2xl">
-              <span className="block">Design Globally.</span>
-              <span className="block text-[#fbc35a]">Build Locally.</span>
-              <span className="block italic text-[#fbc35a]">Deliver Excellence.</span>
-            </p>
-            <Button
-              asChild
-              className={`${goldButton} h-9 gap-1.5 px-2 text-xs min-[350px]:px-2.5 min-[350px]:text-[0.8rem] sm:h-11 sm:px-5 sm:text-base`}
-            >
-              <Link to="/contact">
-                <CalendarDays aria-hidden />
-                Get a Free Consultation
-              </Link>
-            </Button>
-          </div>
-        </div>
-        <ContactLinks className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 border-t border-white/15 px-3 py-2.5 text-[0.8rem] font-medium sm:text-sm max-sm:[&>li:nth-child(2)]:order-last" />
-        <GoldLine />
-      </div>
+        </picture>
+      </Link>
 
       <header className="sticky top-0 z-50 border-b border-white/15 bg-[#050608] font-header text-white">
         {/* Desktop menu: stays at the top while scrolling */}
