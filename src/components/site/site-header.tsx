@@ -92,15 +92,15 @@ export function SiteHeader() {
         Skip to content
       </a>
 
-      {/* The header photo. Phones get its middle part, larger, so that the words stay readable */}
+      {/* The header picture: whole on phones, rearranged into a wide strip on larger screens */}
       <Link to="/" aria-label={`${site.fullName} — home`} className="block bg-[#050608]">
         <picture>
-          <source media="(min-width: 768px)" srcSet={headerWide} width={2048} height={360} />
+          <source media="(min-width: 768px)" srcSet={headerWide} width={2880} height={480} />
           <img
             src={headerPhone}
             alt="We design your dream space, you live your dream life. Design, manage, build, deliver. Sekhar Studio, interior design and project management. Om Sai Associates, construction and turnkey solutions. 40+ years of experience and trust."
-            width={1280}
-            height={360}
+            width={1290}
+            height={726}
             className="block h-auto w-full"
           />
         </picture>
